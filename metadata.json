@@ -1,0 +1,6 @@
+{
+  "name": "TradeCue — Trading Trainer, Real Charts, Indicators & Practical Tests (Paper Simulation)",
+  "description": "100% client-side educational paper-trading simulator with real OHLC candlestick charts, volume, SMA, EMA, RSI, MACD, step-by-step playback, practical guided tests, CSV/JSON import, and shareable URL challenges.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
