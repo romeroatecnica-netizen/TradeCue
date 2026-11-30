@@ -60,7 +60,6 @@
   }
 
   .no-print,
-  .ad-slot-container,
   header,
   nav {
     display: none !important;

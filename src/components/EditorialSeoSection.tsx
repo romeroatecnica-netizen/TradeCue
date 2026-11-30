@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { BookOpen, Calculator, ChevronDown, ExternalLink, FileSpreadsheet, Monitor } from 'lucide-react';
+import { ChevronDown, ExternalLink, Package } from 'lucide-react';
+import { AFFILIATE_PRODUCTS, buildAmazonEsAffiliateUrl } from '../config/affiliate';
 import { TranslationBundle } from '../i18n/translations';
 
 interface EditorialSeoSectionProps {
@@ -8,58 +9,11 @@ interface EditorialSeoSectionProps {
 
 export const EditorialSeoSection: React.FC<EditorialSeoSectionProps> = ({ t }) => {
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
-
-  const affiliateItems = [
-    {
-      icon: BookOpen,
-      title: t.resBookTitle,
-      desc: t.resBookDesc,
-      href: 'https://www.amazon.com/s?k=technical+analysis+candlestick+trading+books',
-    },
-    {
-      icon: FileSpreadsheet,
-      title: t.resJournalTitle,
-      desc: t.resJournalDesc,
-      href: 'https://www.amazon.com/s?k=trading+journal+logbook+notebook',
-    },
-    {
-      icon: Monitor,
-      title: t.resMonitorTitle,
-      desc: t.resMonitorDesc,
-      href: 'https://www.amazon.com/s?k=qhd+monitor+desk+mount+stand',
-    },
-    {
-      icon: Calculator,
-      title: t.resCalcTitle,
-      desc: t.resCalcDesc,
-      href: 'https://www.amazon.com/s?k=financial+desktop+calculator+study+timer',
-    },
-  ];
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   return (
     <div className="space-y-10 mt-10">
-      {/* =====================================================================
-          MEDIA.NET AD SLOT 1 (TOP EDITORIAL PLACEMENT)
-          Reserved min-height prevents Cumulative Layout Shift (CLS).
-          Hidden automatically in @media print and never overlaps charts/controls.
-          Replace inner placeholder comment with your Media.net <div id="..."> + script.
-         ===================================================================== */}
-      <aside
-        aria-label={t.adLabel}
-        className="ad-slot-container print:hidden bg-white border border-[#E2E8F0] rounded-xl p-4 min-h-[108px] flex flex-col items-center justify-center text-center"
-      >
-        <span className="text-[11px] font-medium text-slate-400 mb-1">{t.adLabel}</span>
-        {/* Media.net Responsive Unit 1 (e.g., 728x90 / 970x90 / 320x100) */}
-        <div
-          id="medianet-slot-tradecue-mid"
-          data-ad-slot="medianet-mid"
-          className="w-full max-w-[970px] min-h-[72px] flex items-center justify-center rounded-lg bg-[#F8FAFC] border border-dashed border-[#CBD5E1] text-xs text-slate-400"
-        >
-          Media.net · 728×90 / Responsive Study Placement
-        </div>
-      </aside>
-
-      {/* Contextual Affiliate Resources (Discreet, rel="sponsored nofollow noopener", print-hidden) */}
+      {/* Contextual Amazon.es Affiliate Product Recommendations (Thumbnails + Indicative Prices + Legal Disclosure) */}
       <section className="no-print bg-white border border-[#E2E8F0] rounded-xl p-6">
         <div className="mb-5">
           <h2 className="text-lg font-semibold text-slate-900">{t.resourcesTitle}</h2>
@@ -67,33 +21,67 @@ export const EditorialSeoSection: React.FC<EditorialSeoSectionProps> = ({ t }) =
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {affiliateItems.map((item) => {
-            const Icon = item.icon;
+          {AFFILIATE_PRODUCTS.map((product) => {
+            const title = t[product.titleKey];
+            const desc = t[product.descKey];
+            const href = buildAmazonEsAffiliateUrl(product.amazonEsQuery);
+            const hasFailed = Boolean(failedImages[product.id]);
+
             return (
               <a
-                key={item.title}
-                href={item.href}
+                key={product.id}
+                href={href}
                 target="_blank"
                 rel="sponsored nofollow noopener"
-                className="group flex flex-col justify-between p-4 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#1E40AF]/40 hover:bg-white transition-colors"
+                className="group flex flex-col justify-between overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#1E40AF]/45 hover:bg-white transition-colors"
               >
                 <div>
-                  <div className="flex items-center gap-2 text-[#1E40AF] mb-2">
-                    <Icon className="w-4 h-4 shrink-0" />
-                    <h3 className="text-sm font-semibold text-slate-900 group-hover:text-[#1E40AF] transition-colors">
-                      {item.title}
-                    </h3>
+                  <div className="aspect-[4/3] w-full bg-white border-b border-[#E2E8F0] overflow-hidden flex items-center justify-center">
+                    {!hasFailed ? (
+                      <img
+                        src={product.imageSrc}
+                        alt={title}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        onError={() => setFailedImages((prev) => ({ ...prev, [product.id]: true }))}
+                        className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-slate-400 bg-[#F8FAFC]">
+                        <Package className="w-6 h-6" />
+                        <span className="text-[11px] font-medium text-slate-500 px-3 text-center">{title}</span>
+                      </div>
+                    )}
                   </div>
-                  <p className="text-xs leading-relaxed text-slate-600">{item.desc}</p>
+
+                  <div className="p-4">
+                    <h3 className="text-sm font-semibold text-slate-900 group-hover:text-[#1E40AF] transition-colors">
+                      {title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{desc}</p>
+                  </div>
                 </div>
-                <div className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#1E40AF]">
-                  <span>{t.viewResource}</span>
-                  <ExternalLink className="w-3 h-3" />
+
+                <div className="px-4 pb-4 pt-2 border-t border-[#E2E8F0]/70 flex items-center justify-between gap-2">
+                  <div>
+                    <span className="block text-[11px] text-slate-500">{t.indicativePriceLabel}</span>
+                    <span className="text-sm font-bold text-slate-900 tabular-nums-mono">
+                      {product.indicativePrice}
+                    </span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#1E40AF] whitespace-nowrap shrink-0">
+                    <span>{t.viewResource}</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </span>
                 </div>
               </a>
             );
           })}
         </div>
+
+        <p className="mt-4 pt-3 border-t border-[#E2E8F0] text-[11px] leading-relaxed text-slate-500">
+          {t.affiliateDisclosure}
+        </p>
       </section>
 
       {/* Practical Educational SEO Guide */}
@@ -148,25 +136,6 @@ export const EditorialSeoSection: React.FC<EditorialSeoSectionProps> = ({ t }) =
           })}
         </div>
       </section>
-
-      {/* =====================================================================
-          MEDIA.NET AD SLOT 2 (FOOTER PLACEMENT)
-          Reserved min-height prevents CLS. Hidden in @media print.
-         ===================================================================== */}
-      <aside
-        aria-label={t.adLabel}
-        className="ad-slot-container print:hidden bg-white border border-[#E2E8F0] rounded-xl p-4 min-h-[108px] flex flex-col items-center justify-center text-center"
-      >
-        <span className="text-[11px] font-medium text-slate-400 mb-1">{t.adLabel}</span>
-        {/* Media.net Responsive Unit 2 (Footer Leaderboard / Display) */}
-        <div
-          id="medianet-slot-tradecue-footer"
-          data-ad-slot="medianet-footer"
-          className="w-full max-w-[970px] min-h-[72px] flex items-center justify-center rounded-lg bg-[#F8FAFC] border border-dashed border-[#CBD5E1] text-xs text-slate-400"
-        >
-          Media.net · Footer Display Placement
-        </div>
-      </aside>
 
       {/* Transparent Educational Disclaimer & Footer */}
       <footer className="border-t border-[#E2E8F0] pt-6 pb-8 text-xs text-slate-600 space-y-2">
