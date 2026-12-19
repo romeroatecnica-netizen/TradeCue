@@ -34,18 +34,17 @@ jobs:
           TARGET_DIR="hub-repo/g/tradecue"
           rm -rf "$TARGET_DIR"
           mkdir -p "$TARGET_DIR"
-          cp -r dist/* "$TARGET_DIR/"
+          cp -r dist/. "$TARGET_DIR/"
 
       - name: Push to BastelarHub
         run: |
           cd hub-repo
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .
+          git add g/tradecue
           if git diff --staged --quiet; then
             echo "No changes to sync"
           else
             git commit -m "Sync tradecue build"
             git push
           fi
-          
