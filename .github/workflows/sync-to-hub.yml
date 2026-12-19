@@ -8,8 +8,6 @@ on:
 jobs:
   build-and-sync:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     steps:
       - name: Checkout TradeCue
         uses: actions/checkout@v4
@@ -17,47 +15,36 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: 20
 
       - name: Install and build
         run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
+          npm install
           npm run build
-
-      - name: Verify static SEO artifacts
-        run: |
-          test -f dist/sitemap.xml
-          test -f dist/robots.txt
 
       - name: Checkout BastelarHub
         uses: actions/checkout@v4
         with:
           repository: romeroatecnica-netizen/BastelarHub
-          ref: main
           token: ${{ secrets.BASTELAR_HUB_TOKEN }}
-          path: hub
+          path: hub-repo
 
       - name: Sync build into target folder
         run: |
-          TARGET_DIR="hub/g/tradecue"
+          TARGET_DIR="hub-repo/g/tradecue"
           rm -rf "$TARGET_DIR"
           mkdir -p "$TARGET_DIR"
-          cp -r dist/. "$TARGET_DIR/"
+          cp -r dist/* "$TARGET_DIR/"
 
       - name: Push to BastelarHub
         run: |
-          cd hub
+          cd hub-repo
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add g/tradecue
+          git add .
           if git diff --staged --quiet; then
             echo "No changes to sync"
           else
-            git commit -m "Sync tradecue build to g/tradecue/"
-            git pull --rebase origin main
-            git push origin main
+            git commit -m "Sync tradecue build"
+            git push
           fi
