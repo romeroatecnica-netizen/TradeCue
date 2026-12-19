@@ -4,6 +4,7 @@ export interface TranslationBundle {
   seoTitle: string;
   seoDescription: string;
   navTrainer: string;
+  backToCatalog: string;
   navTests: string;
   navJournal: string;
   navGuide: string;
@@ -127,20 +128,6 @@ export interface TranslationBundle {
   reasonStopLoss: string;
   reasonTakeProfit: string;
   reasonEnd: string;
-  // Monetization & Resources
-  resourcesTitle: string;
-  resourcesSubtitle: string;
-  resMouseTitle: string;
-  resMouseDesc: string;
-  resMonitorTitle: string;
-  resMonitorDesc: string;
-  resHeadphonesTitle: string;
-  resHeadphonesDesc: string;
-  resBookTitle: string;
-  resBookDesc: string;
-  indicativePriceLabel: string;
-  viewResource: string;
-  affiliateDisclosure: string;
   // Editorial SEO & FAQ
   guideTitle: string;
   guideIntro: string;
@@ -165,6 +152,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     seoDescription:
       'Practice reading real OHLC candlestick charts, volume, SMA, EMA, RSI, and MACD in a 100% risk-free paper-trading simulator with step-by-step replay, practical tests, CSV import, and shareable challenges.',
     navTrainer: 'Chart Trainer',
+    backToCatalog: '← All tools · bastelar.com',
     navTests: 'Practical Tests',
     navJournal: 'Journal',
     navGuide: 'Analysis Guide',
@@ -282,19 +270,6 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     reasonStopLoss: 'Stop Loss',
     reasonTakeProfit: 'Take Profit',
     reasonEnd: 'End',
-    resourcesTitle: 'Top-Rated Analytical Desk & Study Gear',
-    resourcesSubtitle: 'High-conversion workspace essentials and classic chart reading references on Amazon.es.',
-    resMouseTitle: 'Logitech MX Master 3S Wireless Mouse',
-    resMouseDesc: 'MagSpeed precision wheel and ergonomic thumb scroll for fast multi-chart crosshair navigation.',
-    resMonitorTitle: '27" QHD IPS Analytical Monitor',
-    resMonitorDesc: 'Sharp 2560×1440 IPS clarity to inspect candlesticks, RSI, and MACD simultaneously without eye strain.',
-    resHeadphonesTitle: 'Sony WH-1000XM4 ANC Headphones',
-    resHeadphonesDesc: 'Industry-leading active noise cancellation for deep, distraction-free backtesting and chart study.',
-    resBookTitle: 'Technical Analysis of Financial Markets',
-    resBookDesc: 'John J. Murphy’s essential reference on candlestick patterns, trendlines, volume, and oscillators.',
-    indicativePriceLabel: 'Indicative price',
-    viewResource: 'View on Amazon.es',
-    affiliateDisclosure: 'Affiliate disclosure: As an Amazon Spain Associate (tag: bastelar-21), TradeCue earns from qualifying purchases on www.amazon.es at no extra cost to you. Prices shown are indicative and subject to change on Amazon.es.',
     guideTitle: 'How to Practice Candlestick Charts, Indicators & Risk Without Real Money',
     guideIntro:
       'Consistent chart reading comes from deliberate, repeatable practice without financial pressure. TradeCue combines real OHLCV rendering, local mathematical indicators, and step-by-step replay so you build pattern recognition before ever risking capital.',
@@ -342,6 +317,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     seoDescription:
       'Entrena lectura de velas OHLC, volumen, SMA, EMA, RSI y MACD en un simulador de trading educativo 100 % sin dinero real, con reproducción paso a paso, pruebas prácticas, importación CSV y retos por enlace o WhatsApp.',
     navTrainer: 'Entrenador',
+    backToCatalog: '← Volver al catálogo bastelar.com',
     navTests: 'Pruebas Prácticas',
     navJournal: 'Diario',
     navGuide: 'Guía Técnica',
@@ -459,19 +435,6 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     reasonStopLoss: 'Stop Loss',
     reasonTakeProfit: 'Take Profit',
     reasonEnd: 'Fin',
-    resourcesTitle: 'Equipamiento Top Ventas y Libros de Estudio',
-    resourcesSubtitle: 'Selección de productos con mejor valoración para tu escritorio de análisis en Amazon.es.',
-    resMouseTitle: 'Logitech MX Master 3S Ratón Inalámbrico',
-    resMouseDesc: 'Rueda electromagnética MagSpeed y desplazamiento lateral para moverte con precisión por gráficas largas.',
-    resMonitorTitle: 'Monitor 27" QHD IPS Alta Resolución',
-    resMonitorDesc: 'Panel 2560×1440 de alto contraste ideal para ver velas, volumen, RSI y MACD sin fatiga visual.',
-    resHeadphonesTitle: 'Sony WH-1000XM4 Cancelación de Ruido',
-    resHeadphonesDesc: 'Auriculares inalámbricos líderes en aislamiento acústico para sesiones de estudio concentradas.',
-    resBookTitle: 'Análisis Técnico de los Mercados Financieros',
-    resBookDesc: 'La obra clásica de John J. Murphy sobre velas, tendencias, volumen e indicadores técnicos.',
-    indicativePriceLabel: 'Precio orientativo',
-    viewResource: 'Ver en Amazon.es',
-    affiliateDisclosure: 'Aviso de afiliados: En calidad de Afiliado de Amazon España (identificador bastelar-21), TradeCue obtiene ingresos por compras adscritas que cumplen los requisitos aplicables en www.amazon.es sin coste adicional para ti. Los precios son orientativos y pueden variar en Amazon.es.',
     guideTitle: 'Cómo Practicar Lectura de Velas, Indicadores y Riesgo Sin Dinero Real',
     guideIntro:
       'La lectura técnica consistente se entrena con repetición deliberada sin presión financiera. TradeCue combina gráficas OHLC reales, cálculo matemático local de indicadores y reproducción paso a paso para formar criterio antes de arriesgar capital.',
@@ -519,6 +482,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     seoDescription:
       'Entraînez-vous à lire les chandeliers OHLC, le volume, SMA, EMA, RSI et MACD dans un simulateur sans argent réel avec lecture pas à pas, tests pratiques, import CSV et défis partageables.',
     navTrainer: 'Simulateur',
+    backToCatalog: '← Catalogue · bastelar.com',
     navTests: 'Tests Pratiques',
     navJournal: 'Journal',
     navGuide: 'Guide',
@@ -636,19 +600,6 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     reasonStopLoss: 'Stop Loss',
     reasonTakeProfit: 'Take Profit',
     reasonEnd: 'Fin',
-    resourcesTitle: 'Équipement Bureautique & Livres Populaires',
-    resourcesSubtitle: 'Sélection à forte valeur ajoutée et ouvrages de référence sur Amazon.es.',
-    resMouseTitle: 'Souris Sans Fil Logitech MX Master 3S',
-    resMouseDesc: 'Molette MagSpeed ultra-précise pour naviguer aisément sur vos graphiques multi-panneaux.',
-    resMonitorTitle: 'Moniteur 27" QHD IPS Haute Définition',
-    resMonitorDesc: 'Affichage net 2560×1440 idéal pour suivre chandeliers, volume, RSI et MACD.',
-    resHeadphonesTitle: 'Casque Sony WH-1000XM4 Réduction de Bruit',
-    resHeadphonesDesc: 'Isolation acoustique de référence pour analyser les marchés sans distraction.',
-    resBookTitle: 'Analyse Technique des Marchés Financiers',
-    resBookDesc: 'Le manuel classique de John J. Murphy sur les chandeliers, tendances et oscillateurs.',
-    indicativePriceLabel: 'Prix indicatif',
-    viewResource: 'Voir sur Amazon.es',
-    affiliateDisclosure: 'Mention d’affiliation : En tant que Partenaire Amazon Espagne (tag bastelar-21), TradeCue réalise un bénéfice sur les achats remplissant les conditions requises sur www.amazon.es sans surcoût. Prix indicatifs susceptibles d’évoluer sur Amazon.es.',
     guideTitle: 'Pratiquer Chandeliers, Indicateurs et Gestion du Risque Sans Argent Réel',
     guideIntro:
       'La maîtrise graphique repose sur l’entraînement structuré sans risque financier. TradeCue calcule localement SMA, EMA, RSI et MACD bougie par bougie.',
@@ -684,6 +635,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     seoDescription:
       'Trainieren Sie Candlestick-Charts, Volumen, SMA, EMA, RSI und MACD im risikofreien Paper-Trading-Simulator mit Schritt-für-Schritt-Wiedergabe, Praxistests, CSV-Import und Challenge-Links.',
     navTrainer: 'Chart-Trainer',
+    backToCatalog: '← Zur Übersicht · bastelar.com',
     navTests: 'Praxistests',
     navJournal: 'Journal',
     navGuide: 'Leitfaden',
@@ -801,19 +753,6 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     reasonStopLoss: 'Stop Loss',
     reasonTakeProfit: 'Take Profit',
     reasonEnd: 'Ende',
-    resourcesTitle: 'Meistgekaufte Arbeitsplatz- & Lernausstattung',
-    resourcesSubtitle: 'Bewährte Bestseller für konzentrierte Chart-Analyse auf Amazon.es.',
-    resMouseTitle: 'Logitech MX Master 3S Kabellose Maus',
-    resMouseDesc: 'Präzises MagSpeed-Scrollrad und ergonomisches Design für exakte Fadenkreuz-Steuerung.',
-    resMonitorTitle: '27" QHD IPS Analyse-Monitor',
-    resMonitorDesc: 'Gestochen scharfe 2560×1440-Auflösung für Candlesticks, Volumen, RSI und MACD.',
-    resHeadphonesTitle: 'Sony WH-1000XM4 ANC Kopfhörer',
-    resHeadphonesDesc: 'Hervorragende aktive Geräuschunterdrückung für ungestörtes Chart-Training.',
-    resBookTitle: 'Technische Analyse der Finanzmärkte',
-    resBookDesc: 'John J. Murphys Standardwerk zu Candlestick-Mustern, Trends und Oszillatoren.',
-    indicativePriceLabel: 'Richtpreis',
-    viewResource: 'Auf Amazon.es ansehen',
-    affiliateDisclosure: 'Affiliate-Hinweis: Als Amazon-Spanien-Partner (Tag: bastelar-21) verdient TradeCue an qualifizierten Verkäufen über www.amazon.es ohne Mehrkosten für Sie. Angegebene Preise sind Richtwerte und können auf Amazon.es abweichen.',
     guideTitle: 'Candlesticks, Indikatoren & Risiko ohne Echtgeld trainieren',
     guideIntro:
       'Sichere Chartanalyse entsteht durch strukturiertes Üben ohne finanziellen Druck. TradeCue berechnet SMA, EMA, RSI und MACD deterministisch im Browser.',
@@ -849,6 +788,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     seoDescription:
       'Treine leitura de velas OHLC, volume, SMA, EMA, RSI e MACD em um simulador sem dinheiro real com replay passo a passo, testes práticos, importação CSV e desafios por link ou WhatsApp.',
     navTrainer: 'Simulador',
+    backToCatalog: '← Catálogo · bastelar.com',
     navTests: 'Testes Práticos',
     navJournal: 'Diário',
     navGuide: 'Guia',
@@ -966,19 +906,6 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     reasonStopLoss: 'Stop Loss',
     reasonTakeProfit: 'Take Profit',
     reasonEnd: 'Fim',
-    resourcesTitle: 'Equipamentos Mais Vendidos e Estudo',
-    resourcesSubtitle: 'Seleção de alta conversão para o seu ambiente de análise na Amazon.es.',
-    resMouseTitle: 'Rato Sem Fios Logitech MX Master 3S',
-    resMouseDesc: 'Roda MagSpeed de precisão e ergonomia para navegar rapidamente pelos gráficos.',
-    resMonitorTitle: 'Monitor 27" QHD IPS Alta Definição',
-    resMonitorDesc: 'Resolução 2560×1440 nítida para visualizar velas, volume, RSI e MACD.',
-    resHeadphonesTitle: 'Auscultadores Sony WH-1000XM4 ANC',
-    resHeadphonesDesc: 'Cancelamento de ruído líder para sessões de estudo focadas.',
-    resBookTitle: 'Análise Técnica dos Mercados Financeiros',
-    resBookDesc: 'Obra clássica de John J. Murphy sobre velas, tendências e indicadores.',
-    indicativePriceLabel: 'Preço indicativo',
-    viewResource: 'Ver na Amazon.es',
-    affiliateDisclosure: 'Aviso de afiliado: Como Afiliado da Amazon Espanha (tag bastelar-21), o TradeCue recebe comissões por compras qualificadas em www.amazon.es sem custo extra. Os preços são indicativos.',
     guideTitle: 'Como Praticar Velas, Indicadores e Risco Sem Dinheiro Real',
     guideIntro:
       'A leitura técnica melhora com prática deliberada sem risco financeiro. O TradeCue calcula SMA, EMA, RSI e MACD localmente.',
@@ -1010,6 +937,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     seoDescription:
       'تدرّب على قراءة الشموع اليابانية OHLC والحجم ومؤشرات SMA وEMA وRSI وMACD في محاكي تداول ورقي بدون أموال حقيقية مع اختبارات عملية واستيراد CSV ومشاركة التحديات.',
     navTrainer: 'المحاكي',
+    backToCatalog: '← bastelar.com',
     navTests: 'الاختبارات',
     navJournal: 'السجل',
     navGuide: 'الدليل',
@@ -1127,19 +1055,6 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     reasonStopLoss: 'وقف خسارة',
     reasonTakeProfit: 'جني ربح',
     reasonEnd: 'نهاية',
-    resourcesTitle: 'أفضل أدوات المكتب وكتب التحليل مبيعًا',
-    resourcesSubtitle: 'معدات موثوقة ومراجع كلاسيكية لدراسة الرسوم البيانية عبر Amazon.es.',
-    resMouseTitle: 'ماوس لاسلكي Logitech MX Master 3S',
-    resMouseDesc: 'عجلة تمرير فائقة الدقة وتصميم مريح للتحكم في مؤشر الرسوم البيانية.',
-    resMonitorTitle: 'شاشة تحليل 27 بوصة QHD IPS',
-    resMonitorDesc: 'وضوح عالٍ لعرض الشموع والحجم وRSI وMACD في وقت واحد.',
-    resHeadphonesTitle: 'سماعات Sony WH-1000XM4 لعزل الضوضاء',
-    resHeadphonesDesc: 'عزل صوتي احترافي لجلسات تدريب مركّزة بدون تشتيت.',
-    resBookTitle: 'التحليل الفني للأسواق المالية',
-    resBookDesc: 'المرجع الكلاسيكي لجون ميرفي حول الشموع اليابانية والاتجاهات.',
-    indicativePriceLabel: 'سعر تقريبي',
-    viewResource: 'عرض في Amazon.es',
-    affiliateDisclosure: 'إفصاح الشراكة: بصفتنا شريكًا لـ Amazon إسبانيا (المعرف bastelar-21)، يحصل TradeCue على عمولة من المشتريات المؤهلة عبر www.amazon.es دون أي تكلفة إضافية عليك. الأسعار المعروضة تقريبية.',
     guideTitle: 'كيف تتدرب على الشموع والمؤشرات بدون أموال حقيقية',
     guideIntro: 'التدريب المنتظم بدون ضغط مالي يبني مهارة قراءة السوق وحماية رأس المال.',
     guideSec1Title: '1. قراءة الشموع وتأكيد الحجم',
@@ -1170,6 +1085,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     seoDescription:
       'बिना असली पैसे के OHLC कैंडलस्टिक चार्ट, वॉल्यूम, SMA, EMA, RSI और MACD पढ़ने का अभ्यास करें। स्टेप-बाय-स्टेप रिप्ले, प्रैक्टिकल टेस्ट और CSV इम्पोर्ट के साथ।',
     navTrainer: 'ट्रेनर',
+    backToCatalog: '← bastelar.com',
     navTests: 'प्रैक्टिकल टेस्ट',
     navJournal: 'जर्नल',
     navGuide: 'गाइड',
@@ -1286,19 +1202,6 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     reasonStopLoss: 'स्टॉप लॉस',
     reasonTakeProfit: 'टेक प्रॉफिट',
     reasonEnd: 'समाप्त',
-    resourcesTitle: 'सर्वश्रेष्ठ डेस्क उपकरण और अध्ययन पुस्तकें',
-    resourcesSubtitle: 'Amazon.es पर चार्ट विश्लेषण के लिए लोकप्रिय उत्पाद और संदर्भ पुस्तकें।',
-    resMouseTitle: 'Logitech MX Master 3S वायरलेस माउस',
-    resMouseDesc: 'चार्ट क्रॉसहेयर नेविगेशन के लिए सटीक MagSpeed स्क्रॉल व्हील।',
-    resMonitorTitle: '27" QHD IPS एनालिटिकल मॉनिटर',
-    resMonitorDesc: 'कैंडलस्टिक्स, वॉल्यूम, RSI और MACD एक साथ देखने के लिए स्पष्ट डिस्प्ले।',
-    resHeadphonesTitle: 'Sony WH-1000XM4 नॉइज़-कैंसलिंग हेडफ़ोन',
-    resHeadphonesDesc: 'बिना किसी व्यवधान के गहन चार्ट अभ्यास के लिए सक्रिय शोर रद्दीकरण।',
-    resBookTitle: 'Technical Analysis of Financial Markets',
-    resBookDesc: 'कैंडलस्टिक पैटर्न और इंडिकेटर्स पर जॉन जे. मर्फी की क्लासिक पुस्तक।',
-    indicativePriceLabel: 'अनुमानित मूल्य',
-    viewResource: 'Amazon.es पर देखें',
-    affiliateDisclosure: 'संबद्ध प्रकटीकरण: Amazon स्पेन एसोसिएट (टैग: bastelar-21) के रूप में, TradeCue बिना किसी अतिरिक्त लागत के www.amazon.es पर योग्य खरीदारी से अर्जित करता है। दिखाए गए मूल्य सांकेतिक हैं।',
     guideTitle: 'बिना असली पैसे के कैंडल और इंडिकेटर्स का अभ्यास कैसे करें',
     guideIntro: 'नियमित अभ्यास बिना वित्तीय दबाव के चार्ट पढ़ने की क्षमता विकसित करता है।',
     guideSec1Title: '1. OHLC कैंडल और वॉल्यूम पुष्टि',
@@ -1329,6 +1232,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     seoDescription:
       'Тренируйте чтение свечей OHLC, объёма, SMA, EMA, RSI и MACD в бесплатном учебном симуляторе без реальных денег с пошаговым воспроизведением, импортом CSV и ссылками-вызовами.',
     navTrainer: 'Тренажёр',
+    backToCatalog: '← bastelar.com',
     navTests: 'Тесты',
     navJournal: 'Журнал',
     navGuide: 'Гайд',
@@ -1446,19 +1350,6 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     reasonStopLoss: 'Stop Loss',
     reasonTakeProfit: 'Take Profit',
     reasonEnd: 'Конец',
-    resourcesTitle: 'Популярное оборудование и книги на Amazon.es',
-    resourcesSubtitle: 'Надёжные инструменты рабочего места и классика теханализа.',
-    resMouseTitle: 'Беспроводная мышь Logitech MX Master 3S',
-    resMouseDesc: 'Точное колесо MagSpeed для удобной работы с графиками и перекрестием.',
-    resMonitorTitle: 'Монитор 27" QHD IPS высокого разрешения',
-    resMonitorDesc: 'Чёткая матрица 2560×1440 для одновременного анализа свечей, RSI и MACD.',
-    resHeadphonesTitle: 'Наушники Sony WH-1000XM4 с шумоподавлением',
-    resHeadphonesDesc: 'Эффективное шумоподавление для спокойного и сосредоточенного обучения.',
-    resBookTitle: 'Технический анализ финансовых рынков',
-    resBookDesc: 'Классическое руководство Джона Мэрфи по свечам, трендам и индикаторам.',
-    indicativePriceLabel: 'Ориентировочно',
-    viewResource: 'Открыть на Amazon.es',
-    affiliateDisclosure: 'Раскрытие партнёрских ссылок: Как участник партнёрской программы Amazon Испания (тег bastelar-21), TradeCue получает вознаграждение за квалифицированные покупки на www.amazon.es без доплат для вас. Цены ориентировочные.',
     guideTitle: 'Как изучать свечи, индикаторы и риск-менеджмент без реальных денег',
     guideIntro: 'Регулярная практика на пошаговых графиках формирует системное мышление без риска потерь.',
     guideSec1Title: '1. Свечи OHLC и объём',
@@ -1489,6 +1380,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     seoDescription:
       '零真金白银练习OHLC K线图、成交量、SMA、EMA、RSI与MACD指标。支持逐根K线回放、引导式实战测试、CSV导入及URL/WhatsApp挑战分享。',
     navTrainer: '图表训练',
+    backToCatalog: '← bastelar.com',
     navTests: '实战测试',
     navJournal: '交易日志',
     navGuide: '分析指南',
@@ -1605,19 +1497,6 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     reasonStopLoss: '止损',
     reasonTakeProfit: '止盈',
     reasonEnd: '结束',
-    resourcesTitle: '高口碑分析桌面装备与经典书籍',
-    resourcesSubtitle: 'Amazon.es 精选高转化办公外设与技术分析经典读物。',
-    resMouseTitle: 'Logitech MX Master 3S 无线鼠标',
-    resMouseDesc: 'MagSpeed 电磁滚轮与人体工学设计，精准操控图表十字光标。',
-    resMonitorTitle: '27英寸 QHD IPS 高清分析显示器',
-    resMonitorDesc: '2560×1440 清晰视界，轻松同屏查看K线、成交量、RSI 与 MACD。',
-    resHeadphonesTitle: 'Sony WH-1000XM4 无线降噪耳机',
-    resHeadphonesDesc: '出色主动降噪，营造安静专注的复盘与训练环境。',
-    resBookTitle: '《期货市场技术分析》（John J. Murphy）',
-    resBookDesc: '系统讲解蜡烛图形态、趋势结构与震荡指标的经典参考书。',
-    indicativePriceLabel: '参考价格',
-    viewResource: '前往 Amazon.es 查看',
-    affiliateDisclosure: '联盟声明：作为 Amazon 西班牙联盟成员（标识 bastelar-21），TradeCue 会从 www.amazon.es 的合格购买中获得佣金，且不会增加您的购买成本。页面价格仅供参考。',
     guideTitle: '如何在零真金白银下训练K线、指标与风控',
     guideIntro: '稳定的盘感源于无资金压力的刻意练习。TradeCue 在本地精准计算 SMA、EMA、RSI 与 MACD。',
     guideSec1Title: '1. OHLC K线与成交量确认',
@@ -1648,6 +1527,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     seoDescription:
       'リアルマネー不要でOHLCローソク足、出来高、SMA、EMA、RSI、MACDを学べるペーパートレード練習アプリ。1本ずつ再生、実践テスト、CSV取込、URL/WhatsApp共有対応。',
     navTrainer: 'チャート練習',
+    backToCatalog: '← bastelar.com',
     navTests: '実践テスト',
     navJournal: '取引日誌',
     navGuide: '学習ガイド',
@@ -1764,19 +1644,6 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     reasonStopLoss: '損切り',
     reasonTakeProfit: '利確',
     reasonEnd: '終了',
-    resourcesTitle: '定番の分析デスク機材・学習書籍',
-    resourcesSubtitle: 'Amazon.es で人気の高い生産性ギアとテクニカル分析の定番書。',
-    resMouseTitle: 'Logitech MX Master 3S ワイヤレスマウス',
-    resMouseDesc: 'MagSpeedホイールとエルゴノミクス形状でチャート上のクロスヘア操作を快適に。',
-    resMonitorTitle: '27インチ QHD IPS 高精細モニター',
-    resMonitorDesc: '2560×1440の高解像度でローソク足・出来高・RSI・MACDを同時に明瞭表示。',
-    resHeadphonesTitle: 'Sony WH-1000XM4 ノイズキャンセリング',
-    resHeadphonesDesc: '高い遮音性で集中した検証・学習環境をサポートする定番ヘッドホン。',
-    resBookTitle: '『マーケットのテクニカル分析』（J.マーフィー）',
-    resBookDesc: 'ローソク足、トレンド構造、オシレーターを体系的に学べる名著。',
-    indicativePriceLabel: '参考価格',
-    viewResource: 'Amazon.es で見る',
-    affiliateDisclosure: 'アフィリエイト表記：Amazonスペイン・アソシエイト（タグ：bastelar-21）として、TradeCue は www.amazon.es での適格販売により追加費用なしで報酬を得ています。表示価格は目安です。',
     guideTitle: '実資金なしでローソク足・指標・リスク管理を身につける方法',
     guideIntro: '金銭的プレッシャーのない反復練習が正確な相場観を育てます。',
     guideSec1Title: '1. OHLCローソク足と出来高の確認',

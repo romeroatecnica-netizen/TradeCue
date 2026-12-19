@@ -1,8 +1,11 @@
 import { LanguageCode } from '../types/trading';
 
 // Single Source of Truth for Canonical URLs, Hreflang, OpenGraph, and JSON-LD.
-// NEVER use window.location.origin or deployment preview domains here.
-export const CANONICAL_ORIGIN = 'https://tradecue.bastelar.com';
+// NEVER use window.location.origin, old subdomains, or query parameters.
+export const CANONICAL_URL = 'https://bastelar.com/g/tradecue/';
+export const CATALOG_ORIGIN = 'https://bastelar.com/';
+export const PRIVACY_URL = 'https://bastelar.com/privacy/';
+export const CONTACT_EMAIL = 'contacto@bastelar.com';
 
 export const SUPPORTED_LANGUAGES: { code: LanguageCode; label: string; nativeName: string; dir: 'ltr' | 'rtl' }[] = [
   { code: 'en', label: 'EN', nativeName: 'English', dir: 'ltr' },
@@ -17,18 +20,12 @@ export const SUPPORTED_LANGUAGES: { code: LanguageCode; label: string; nativeNam
   { code: 'ja', label: 'JA', nativeName: '日本語', dir: 'ltr' },
 ];
 
-export function getCanonicalUrl(lang: LanguageCode): string {
-  return lang === 'en' ? `${CANONICAL_ORIGIN}/` : `${CANONICAL_ORIGIN}/?lang=${lang}`;
+export function getCanonicalUrl(): string {
+  return CANONICAL_URL;
 }
 
 export function detectInitialLanguage(): LanguageCode {
   if (typeof window !== 'undefined') {
-    const params = new URLSearchParams(window.location.search);
-    const urlLang = params.get('lang')?.toLowerCase() as LanguageCode | undefined;
-    if (urlLang && SUPPORTED_LANGUAGES.some((l) => l.code === urlLang)) {
-      return urlLang;
-    }
-
     try {
       const saved = window.localStorage.getItem('tradecue_lang') as LanguageCode | null;
       if (saved && SUPPORTED_LANGUAGES.some((l) => l.code === saved)) {
@@ -61,7 +58,7 @@ export function updateDocumentSEO(lang: LanguageCode, seo: SEOUpdatePayload): vo
   if (typeof document === 'undefined') return;
 
   const langMeta = SUPPORTED_LANGUAGES.find((l) => l.code === lang) ?? SUPPORTED_LANGUAGES[0];
-  const canonicalUrl = getCanonicalUrl(lang);
+  const canonicalUrl = getCanonicalUrl();
 
   document.documentElement.lang = lang;
   document.documentElement.dir = langMeta.dir;
@@ -92,7 +89,7 @@ export function updateDocumentSEO(lang: LanguageCode, seo: SEOUpdatePayload): vo
   }
   canonicalLink.href = canonicalUrl;
 
-  // Ensure x-default and all 10 hreflang links always point strictly to CANONICAL_ORIGIN
+  // Keep hreflang clean without query parameters — always pointing to the fixed canonical URL
   const existingAlternates = document.querySelectorAll('link[rel="alternate"][hreflang]');
   existingAlternates.forEach((node) => node.remove());
 
@@ -104,24 +101,30 @@ export function updateDocumentSEO(lang: LanguageCode, seo: SEOUpdatePayload): vo
     document.head.appendChild(link);
   };
 
-  addAlternate('x-default', `${CANONICAL_ORIGIN}/`);
-  for (const item of SUPPORTED_LANGUAGES) {
-    addAlternate(item.code, getCanonicalUrl(item.code));
-  }
+  addAlternate('x-default', canonicalUrl);
+  addAlternate('en', canonicalUrl);
 
-  // Update JSON-LD (WebApplication + HowTo + FAQPage) dynamically
+  // Update JSON-LD (WebApplication + HowTo + FAQPage) with fixed canonical @id, url, mainEntityOfPage
   const jsonLdScript = document.getElementById('tradecue-jsonld');
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'WebApplication',
+        '@id': `${canonicalUrl}#webapp`,
         name: 'TradeCue',
         url: canonicalUrl,
+        mainEntityOfPage: canonicalUrl,
         applicationCategory: 'FinanceApplication',
         operatingSystem: 'All',
         inLanguage: lang,
         description: seo.description,
+        publisher: {
+          '@type': 'Organization',
+          name: 'bastelar.com',
+          url: CATALOG_ORIGIN,
+          email: CONTACT_EMAIL,
+        },
         offers: {
           '@type': 'Offer',
           price: '0',
@@ -130,6 +133,9 @@ export function updateDocumentSEO(lang: LanguageCode, seo: SEOUpdatePayload): vo
       },
       {
         '@type': 'HowTo',
+        '@id': `${canonicalUrl}#howto`,
+        url: canonicalUrl,
+        mainEntityOfPage: canonicalUrl,
         name: seo.howToTitle,
         inLanguage: lang,
         step: seo.howToSteps.map((s) => ({
@@ -140,6 +146,9 @@ export function updateDocumentSEO(lang: LanguageCode, seo: SEOUpdatePayload): vo
       },
       {
         '@type': 'FAQPage',
+        '@id': `${canonicalUrl}#faq`,
+        url: canonicalUrl,
+        mainEntityOfPage: canonicalUrl,
         inLanguage: lang,
         mainEntity: seo.faqs.map((f) => ({
           '@type': 'Question',

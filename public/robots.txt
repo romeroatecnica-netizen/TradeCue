@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tradecue.bastelar.com/sitemap.xml
+Sitemap: https://bastelar.com/g/tradecue/sitemap.xml

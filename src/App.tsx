@@ -15,10 +15,11 @@ import {
   Upload,
   X,
 } from 'lucide-react';
+import { ConditionalPrivacyNotice } from './components/ConditionalPrivacyNotice';
 import { DataImportPanel } from './components/DataImportPanel';
 import { EditorialSeoSection } from './components/EditorialSeoSection';
 import { TradingChartCanvas } from './components/TradingChartCanvas';
-import { detectInitialLanguage, SUPPORTED_LANGUAGES, updateDocumentSEO } from './config/seo';
+import { CATALOG_ORIGIN, detectInitialLanguage, SUPPORTED_LANGUAGES, updateDocumentSEO } from './config/seo';
 import { SCENARIOS } from './data/scenarios';
 import {
   buildChallengeShareUrl,
@@ -467,7 +468,7 @@ export default function App() {
       dd: performanceStats.maxDrawdown,
       note: workspace.notes.trim().slice(0, 120) || undefined,
     };
-    return buildChallengeShareUrl(lang, payload, isCustomActive ? candles : undefined);
+    return buildChallengeShareUrl(payload, isCustomActive ? candles : undefined);
   };
 
   const handleCopyChallenge = async () => {
@@ -532,13 +533,11 @@ export default function App() {
 
   const handleLanguageChange = (nextLang: LanguageCode) => {
     setLang(nextLang);
-    const url = new URL(window.location.href);
-    if (nextLang === 'en') {
-      url.searchParams.delete('lang');
-    } else {
-      url.searchParams.set('lang', nextLang);
+    try {
+      window.localStorage.setItem('tradecue_lang', nextLang);
+    } catch {
+      // Ignore storage restrictions
     }
-    window.history.replaceState({}, '', url.toString());
   };
 
   const testsList = SCENARIOS.filter((s) => s.category === 'test');
@@ -560,14 +559,23 @@ export default function App() {
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col">
       {/* Top Bar Contract: 3 zones separated by gap-8, single row */}
       <header className="bg-white border-b border-[#E2E8F0] sticky top-0 z-30 print:hidden">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Brand Wordmark */}
-          <a
-            href="#trainer"
-            className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
-          >
-            TradeCue
-          </a>
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
+          {/* Zone 1: Brand Wordmark + Direct Catalog Return Link (visible on mobile & desktop) */}
+          <div className="flex items-center gap-3 shrink-0 min-w-0">
+            <a
+              href={CATALOG_ORIGIN}
+              className="text-xs font-medium text-slate-600 hover:text-[#1E40AF] hover:underline whitespace-nowrap shrink-0"
+            >
+              {t.backToCatalog}
+            </a>
+            <span className="text-slate-300 hidden sm:inline" aria-hidden="true">|</span>
+            <a
+              href="#trainer"
+              className="text-base sm:text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 hidden sm:inline"
+            >
+              TradeCue
+            </a>
+          </div>
 
           {/* Zone 2: Concise single-line nav links */}
           <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
@@ -1405,9 +1413,11 @@ export default function App() {
           </div>
         </section>
 
-        {/* Monetization Slots, Contextual Affiliate Block, Editorial SEO Guide, FAQ & Disclaimer */}
-        <EditorialSeoSection t={t} />
+        {/* Full Editorial Manual, Reference Tables, Practical Guides, FAQ, Related Tools & Legal Footer */}
+        <EditorialSeoSection lang={lang} t={t} />
       </main>
+
+      <ConditionalPrivacyNotice />
     </div>
   );
 }

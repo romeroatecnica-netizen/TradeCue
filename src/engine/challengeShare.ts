@@ -1,5 +1,5 @@
-import { CANONICAL_ORIGIN } from '../config/seo';
-import { Candle, ChallengePayload, LanguageCode } from '../types/trading';
+import { CANONICAL_URL } from '../config/seo';
+import { Candle, ChallengePayload } from '../types/trading';
 
 function toBase64Url(str: string): string {
   const bytes = new TextEncoder().encode(str);
@@ -71,13 +71,11 @@ export function decodeChallengeHash(hash: string): ChallengePayload | null {
 }
 
 export function buildChallengeShareUrl(
-  lang: LanguageCode,
   payload: ChallengePayload,
   customCandles?: Candle[]
 ): string {
   const hash = encodeChallengeHash(payload, customCandles);
-  const langQuery = lang === 'en' ? '' : `?lang=${lang}`;
-  return `${CANONICAL_ORIGIN}/${langQuery}${hash}`;
+  return `${CANONICAL_URL}${hash}`;
 }
 
 export function buildWhatsAppChallengeUrl(shareText: string, shareUrl: string): string {
