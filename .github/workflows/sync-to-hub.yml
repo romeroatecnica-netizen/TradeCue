@@ -48,3 +48,4 @@ jobs:
             git commit -m "Sync tradecue build"
             git push
           fi
+          
